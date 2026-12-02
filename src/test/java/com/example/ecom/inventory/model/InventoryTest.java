@@ -1,12 +1,12 @@
 package com.example.ecom.inventory.model;
 
-import org.junit.Test;
-import static org.junit.Assert.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
-public class InventoryTest {
+class InventoryTest {
 
     @Test
-    public void testInventory() {
+    void testInventory() {
         Inventory inventory = new Inventory();
         inventory.setId(1L);
         inventory.setProductId("prod-1");
