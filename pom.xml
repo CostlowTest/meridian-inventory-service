@@ -5,7 +5,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>2.7.18</version>
+    <version>3.5.16</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
 
@@ -28,47 +28,31 @@
 
   <properties>
     <java.version>17</java.version>
-    <spring-cloud.version>2021.0.9</spring-cloud.version>
+    <spring-cloud.version>2025.0.3</spring-cloud.version>
   </properties>
 
   <dependencyManagement>
     <dependencies>
-      <!-- CVE-2023-6378 -->
+      <!-- CVE-2026-89407, CVE-2026-89425 -->
       <dependency>
-        <groupId>ch.qos.logback</groupId>
-        <artifactId>logback-classic</artifactId>
-        <version>1.2.13</version>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-core</artifactId>
+        <version>2.21.7</version>
       </dependency>
-      <!-- CVE-2023-6378, CVE-2023-6481 -->
+      <!-- CVE-2026-68497, CVE-2026-91776, CVE-2026-91777, CVE-2026-19032, CVE-2026-54515, CVE-2026-59889, CVE-2026-77310, CVE-2026-83557, GHSA-mhm7-754m-9p8w -->
       <dependency>
-        <groupId>ch.qos.logback</groupId>
-        <artifactId>logback-core</artifactId>
-        <version>1.2.13</version>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>2.21.7</version>
       </dependency>
-      <!-- CVE-2025-24813, CVE-2026-41293, CVE-2026-43512, CVE-2026-43515, CVE-2026-55276, CVE-2026-65182, CVE-2026-65637, CVE-2026-65905, CVE-2026-68525, CVE-2024-34750, CVE-2024-38286, CVE-2024-50379, CVE-2024-56337, CVE-2025-48988, CVE-2025-48989, CVE-2025-52520, CVE-2025-53506, CVE-2025-55752, CVE-2026-24734, CVE-2026-24880, CVE-2026-29129, CVE-2026-34483, CVE-2026-34487, CVE-2026-41284, CVE-2026-42498, CVE-2026-43513, CVE-2026-53404, CVE-2026-55957, CVE-2024-24549, CVE-2024-52317, CVE-2025-31650, CVE-2025-49124, CVE-2025-49125, CVE-2025-52434, CVE-2025-55668, CVE-2025-66614, CVE-2026-25854, CVE-2026-32990, CVE-2026-55956, CVE-2025-31651, CVE-2025-46701, CVE-2025-55754, CVE-2025-61795, CVE-2026-43514 -->
+      <!-- CVE-2026-55276, CVE-2026-65182, CVE-2026-65637, CVE-2026-65905, CVE-2026-68525, CVE-2026-53404, CVE-2026-55956 -->
       <dependency>
         <groupId>org.apache.tomcat.embed</groupId>
         <artifactId>tomcat-embed-core</artifactId>
-        <version>9.0.121</version>
+        <version>10.1.59</version>
       </dependency>
+      <!-- CVE-2025-24813, CVE-2026-41293, CVE-2026-43512, CVE-2026-43515, CVE-2026-55276, CVE-2026-65182, CVE-2026-65637, CVE-2026-65905, CVE-2026-68525, CVE-2024-34750, CVE-2024-38286, CVE-2024-50379, CVE-2024-56337, CVE-2025-48988, CVE-2025-48989, CVE-2025-52520, CVE-2025-53506, CVE-2025-55752, CVE-2026-24734, CVE-2026-24880, CVE-2026-29129, CVE-2026-34483, CVE-2026-34487, CVE-2026-41284, CVE-2026-42498, CVE-2026-43513, CVE-2026-53404, CVE-2026-55957, CVE-2024-24549, CVE-2024-52317, CVE-2025-31650, CVE-2025-49124, CVE-2025-49125, CVE-2025-52434, CVE-2025-55668, CVE-2025-66614, CVE-2026-25854, CVE-2026-32990, CVE-2026-55956, CVE-2025-31651, CVE-2025-46701, CVE-2025-55754, CVE-2025-61795, CVE-2026-43514 -->
       <!-- CVE-2024-23672 -->
-      <dependency>
-        <groupId>org.apache.tomcat.embed</groupId>
-        <artifactId>tomcat-embed-websocket</artifactId>
-        <version>9.0.86</version>
-      </dependency>
-      <!-- CVE-2024-38808 -->
-      <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-expression</artifactId>
-        <version>5.3.39</version>
-      </dependency>
-      <!-- CVE-2024-22243, CVE-2024-22259, CVE-2024-22262, CVE-2024-38809 -->
-      <dependency>
-        <groupId>org.springframework</groupId>
-        <artifactId>spring-web</artifactId>
-        <version>5.3.38</version>
-      </dependency>
       <dependency>
         <groupId>org.springframework.cloud</groupId>
         <artifactId>spring-cloud-dependencies</artifactId>
@@ -98,17 +82,23 @@
       <scope>runtime</scope>
     </dependency>
     <dependency>
+      <groupId>javax.xml.bind</groupId>
+      <artifactId>jaxb-api</artifactId>
+      <version>2.3.1</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
       <groupId>com.example.ecom</groupId>
       <artifactId>ecom-common</artifactId>
-      <version>1.0.0</version>
+      <version>2.0.0</version>
     </dependency>
     <dependency>
-      <groupId>org.springframework.cloud</groupId>
-      <artifactId>spring-cloud-starter-sleuth</artifactId>
+      <groupId>io.micrometer</groupId>
+      <artifactId>micrometer-tracing-bridge-brave</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.springframework.cloud</groupId>
-      <artifactId>spring-cloud-sleuth-zipkin</artifactId>
+      <groupId>io.zipkin.reporter2</groupId>
+      <artifactId>zipkin-reporter-brave</artifactId>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -118,21 +108,23 @@
     </dependency>
     <!-- Legacy QueryDSL 3.2.3 -->
     <dependency>
-        <groupId>com.mysema.querydsl</groupId>
+        <groupId>com.querydsl</groupId>
         <artifactId>querydsl-jpa</artifactId>
-        <version>3.2.3</version>
+        <version>${querydsl.version}</version>
       <exclusions>
         <exclusion>
           <groupId>org.hibernate.javax.persistence</groupId>
           <artifactId>hibernate-jpa-2.0-api</artifactId>
         </exclusion>
       </exclusions>
+      <classifier>jakarta</classifier>
     </dependency>
     <dependency>
-        <groupId>com.mysema.querydsl</groupId>
+        <groupId>com.querydsl</groupId>
         <artifactId>querydsl-apt</artifactId>
-        <version>3.2.3</version>
         <scope>provided</scope>
+      <classifier>jakarta</classifier>
+      <version>${querydsl.version}</version>
     </dependency>
   </dependencies>
 
@@ -155,12 +147,10 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.1</version>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.2.1</version>
       </plugin>
       <plugin>
         <groupId>org.springframework.boot</groupId>
@@ -177,10 +167,17 @@
             </goals>
             <configuration>
               <outputDirectory>target/generated-sources/java</outputDirectory>
-              <processor>com.mysema.query.apt.jpa.JPAAnnotationProcessor</processor>
+              <processor>com.querydsl.apt.jpa.JPAAnnotationProcessor</processor>
             </configuration>
           </execution>
         </executions>
+        <dependencies>
+          <dependency>
+            <groupId>com.querydsl</groupId>
+            <artifactId>querydsl-apt</artifactId>
+            <version>${querydsl.version}</version>
+          </dependency>
+        </dependencies>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
