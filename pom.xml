@@ -20,25 +20,21 @@
 
   <distributionManagement>
     <repository>
-        <id>moderne-demo</id>
-        <name>Moderne Artifactory-releases</name>
-        <url>https://artifactory.moderne.ninja/artifactory/moderne-demo</url>
+        <id>github</id>
+        <name>Meridian GitHub Packages</name>
+        <url>https://maven.pkg.github.com/CostlowTest/meridian-migration-practice</url>
     </repository>
     <snapshotRepository>
-        <id>moderne-demo-snapshots</id>
-        <name>Moderne Artifactory-snapshots</name>
-        <url>https://artifactory.moderne.ninja/artifactory/moderne-demo</url>
+        <id>github</id>
+        <name>Meridian GitHub Packages</name>
+        <url>https://maven.pkg.github.com/CostlowTest/meridian-migration-practice</url>
     </snapshotRepository>
   </distributionManagement>
 
   <repositories>
     <repository>
-      <id>moderne-cache-3</id>
-      <url>https://artifactory.moderne.ninja/artifactory/moderne-cache-3</url>
-    </repository>
-    <repository>
-      <id>moderne-cache-3-snapshots</id>
-      <url>https://artifactory.moderne.ninja/artifactory/moderne-cache-3</url>
+      <id>github</id>
+      <url>https://maven.pkg.github.com/CostlowTest/meridian-migration-practice</url>
     </repository>
   </repositories>
 
